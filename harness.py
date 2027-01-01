@@ -526,6 +526,7 @@ class Harness:
         self.models = opts.models
         self.oracles = dict(opts.oracles)
         self._ab_bins: dict[str, tuple[bool, str]] = {}
+        self._pkg_fetched: dict[str, bool] = {}
         self._c_build_ok: bool | None = None
         self._c_py_initialized = False
         self.c_python: str | None = None
@@ -823,6 +824,26 @@ class Harness:
         else:
             self._offline_c(key)
 
+    def _blood_pkg_fetch(self, key: str, kind: str, repo: Path) -> bool:
+        """Fetch packages pinned by package.lock into this checkout's workspace receipt.
+
+        Fresh clones have no workspace receipt; Blood keys receipts by checkout path,
+        so `blood pkg fetch` must run inside each clone before check/build/test.
+        Returns True when nothing was needed or the fetch succeeded.
+        """
+        ck = f"{key}:{kind}"
+        if ck in self._pkg_fetched:
+            return self._pkg_fetched[ck]
+        ok = True
+        if self.blood_path and (repo / "package.lock").is_file():
+            st = self.new_stage(key, f"{key}.{kind}.pkg_fetch", "Fetch locked Blood packages", kind)
+            self.run(st, [self.blood_path, "pkg", "fetch"], cwd=repo,
+                     timeout=max(self.opts.timeout, 600))
+            st.finalize()
+            ok = st.status == PASS
+        self._pkg_fetched[ck] = ok
+        return ok
+
     def _offline_ab(self, key: str) -> None:
         repo = self.repo_dirs.get(key)
         if repo is None:
@@ -844,6 +865,9 @@ class Harness:
                 st.metrics["compiler"] = Path(compiler).name
         st.finalize()
         shader_ok = st.status == PASS
+
+        if self.blood_path:
+            self._blood_pkg_fetch(key, "offline", repo)
 
         st = self.new_stage(key, f"{key}.offline.blood_check", "blood check", "offline")
         if not self.blood_path:
@@ -1336,6 +1360,7 @@ class Harness:
             if not self.blood_path:
                 result = (False, "blood compiler unavailable (set --blood or BLOOD_BIN)")
             else:
+                self._blood_pkg_fetch(key, kind, repo)
                 ok = True
                 if need_b:
                     st = self.new_stage(key, f"{key}.{kind}.build_bcpp", "Build bcpp CLI (prerequisite)", kind)

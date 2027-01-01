@@ -70,8 +70,8 @@ points inside the workdir so no `__pycache__` lands in the repo).
 
 A and B:
 - `bash tools/build_vulkan.sh` (SKIP with reason if `glslangValidator`/`glslc` missing)
-- `blood check` (SKIP if no `blood`; resolved from `--blood`, `BLOOD_BIN`,
-  `BLOOD_TOOLCHAIN_BIN`, or `PATH`; `<bindir>/../lib` is added to `LD_LIBRARY_PATH`)
+- `blood pkg fetch` (when `package.lock` exists), then `blood check` (SKIP if no
+  `blood`; `--blood`/`BLOOD_BIN`/`BLOOD_TOOLCHAIN_BIN`/`PATH`; `<bindir>/../lib` on `LD_LIBRARY_PATH`)
 - `blood build bcpp.main --release -o bcpp`
 - `blood build llama_blood_server.main --release -o llama-blood-server`
 - `blood test src -k lfm3 -k d1 --release` (minimum floors A 18, B 15; parsed
