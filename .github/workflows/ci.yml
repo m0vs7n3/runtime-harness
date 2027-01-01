@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout harness
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build python3-venv python3-pip \
+            glslang-tools spirv-tools libvulkan-dev libvulkan1 libxml2 curl ca-certificates
+          # glslc is used by neutrino-linux's CMake shader rules; package name varies by Ubuntu release.
+          sudo apt-get install -y glslc || sudo apt-get install -y shaderc || true
+
+      - name: Install Blood 0.0.22 (x86_64)
+        run: |
+          curl -fsSL https://github.com/anomalyco/blood/releases/download/v0.0.22/blood-0.0.22-linux-x86_64.tar.gz -o /tmp/blood.tgz
+          mkdir -p "$RUNNER_TEMP/blood"
+          tar -xzf /tmp/blood.tgz -C "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+          echo "BLOOD_BIN=$RUNNER_TEMP/blood/blood" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/blood/blood" --version
+
+      - name: Python and shell syntax checks
+        run: |
+          python3 -m py_compile harness.py scripts/server_e2e.py tests/test_harness.py tests/test_server_e2e.py
+          sh -n scripts/run.sh scripts/ci-offline.sh
+
+      - name: Unit tests and fake-HTTP API smoke (no GPU/weights)
+        run: |
+          python3 tests/test_harness.py
+          python3 tests/test_server_e2e.py
+
+      - name: Clone public runtime repos at their default heads
+        run: |
+          mkdir -p "$RUNNER_TEMP/public-repos"
+          git clone --depth 1 https://github.com/m0vs7n3/llama.blood-lfm3.git "$RUNNER_TEMP/public-repos/llama-blood-lfm3"
+          git clone --depth 1 https://github.com/m0vs7n3/llama.blood-dory2.git "$RUNNER_TEMP/public-repos/llama-blood-dory2"
+          git clone --depth 1 https://github.com/m0vs7n3/neutrino-linux.git "$RUNNER_TEMP/public-repos/neutrino-linux"
+
+      - name: C Python venv (numpy, jinja2, tokenizers)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/c-venv"
+          "$RUNNER_TEMP/c-venv/bin/pip" install --quiet 'tokenizers>=0.20,<1.0' jinja2 numpy
+
+      - name: Harness static checks on public heads
+        run: |
+          python3 harness.py check --root "$RUNNER_TEMP/public-repos" --workdir "$RUNNER_TEMP/harness-work" \
+            --json "$RUNNER_TEMP/harness-work/reports/check.json" \
+            --md "$RUNNER_TEMP/harness-work/reports/check.md"
+
+      - name: Harness offline build and CPU tests
+        env:
+          C_PY: ${{ runner.temp }}/c-venv/bin/python
+        run: |
+          python3 harness.py offline --root "$RUNNER_TEMP/public-repos" --workdir "$RUNNER_TEMP/harness-work" \
+            --json "$RUNNER_TEMP/harness-work/reports/offline.json" \
+            --md "$RUNNER_TEMP/harness-work/reports/offline.md" \
+            --timeout 1800
+
+      - name: Upload harness reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-harness-reports
+          path: ${{ runner.temp }}/harness-work/reports/
+          if-no-files-found: ignore

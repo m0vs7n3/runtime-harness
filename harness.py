@@ -433,6 +433,9 @@ class Options:
     models: dict
     oracles: dict
     thresholds_path: Path
+    repo_sources: dict = field(default_factory=dict)
+    repo_refs: dict = field(default_factory=dict)
+    fetch_source: bool = False
 
 
 def default_workdir() -> Path:
@@ -654,10 +657,39 @@ class Harness:
         return res.stdout.strip() if res.rc == 0 else None
 
     # -- setup --------------------------------------------------------------
+    def _resolve_source_ref(self, src: Path, key: str) -> tuple[str | None, str]:
+        """Resolve the commit to test and a human-readable ref name.
+
+        Clean-clone mode defaults to the source repo's public default-branch head
+        (origin/HEAD if present, else HEAD); --*-ref overrides with any commit/ref.
+        """
+        if self.opts.no_clone:
+            return self.git_text(["rev-parse", "HEAD"], src), "HEAD"
+        explicit = self.opts.repo_refs.get(key)
+        if explicit:
+            ref = explicit
+        else:
+            sym = self.git_text(["symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD"], src)
+            ref = sym or "HEAD"
+        sha = self.git_text(["rev-parse", "--verify", f"{ref}^{{commit}}"], src)
+        if not sha and ref.startswith("origin/"):
+            sha = self.git_text(["rev-parse", "--verify", f"refs/remotes/{ref}^{{commit}}"], src)
+        label = ref
+        for prefix in ("refs/remotes/origin/", "remotes/origin/", "origin/"):
+            if label.startswith(prefix):
+                label = label[len(prefix):]
+                break
+        if ref == "HEAD":
+            label = self.git_text(["rev-parse", "--abbrev-ref", "HEAD"], src) or "HEAD"
+        return sha, label
+
     def prepare_repo(self, key: str) -> StageResult:
         name = REPOS[key]["name"]
         st = self.new_stage(key, f"{key}.setup", f"Prepare clean checkout of {name}", "static")
-        src = self.root / name
+        src_override = self.opts.repo_sources.get(key)
+        src = Path(src_override).expanduser() if src_override else (self.root / name)
+        if src_override:
+            self.redactor.add(str(src), f"<REPO:{key}>")
         if not src.is_dir():
             st.add_check("source repository exists", False, str(src.name))
             st.finalize()
@@ -668,11 +700,18 @@ class Harness:
             st.finalize()
             self.repo_dirs[key] = None
             return st
-        head = self.git_text(["rev-parse", "HEAD"], src)
-        branch = self.git_text(["rev-parse", "--abbrev-ref", "HEAD"], src)
         dirty = self.git_text(["status", "--porcelain"], src) or ""
+        if self.opts.fetch_source and not self.opts.no_clone:
+            self.run(st, ["git", "-C", str(src), "fetch", "--prune", "origin"], cwd=src, allow_nonzero=True)
+        if self.opts.no_clone:
+            head = self.git_text(["rev-parse", "HEAD"], src)
+            branch = self.git_text(["rev-parse", "--abbrev-ref", "HEAD"], src) or "HEAD"
+            ref = branch
+        else:
+            head, ref = self._resolve_source_ref(src, key)
+            branch = ref
         if not head:
-            st.add_check("source HEAD resolved", False, "git rev-parse HEAD failed")
+            st.add_check("source ref resolved", False, f"could not resolve ref {ref!r}")
             st.finalize()
             self.repo_dirs[key] = None
             return st
@@ -701,7 +740,7 @@ class Harness:
             self.run(st, ["git", "-C", str(clone), "checkout", "--force", "--detach", head], cwd=self.workdir)
             self.run(st, ["git", "-C", str(clone), "clean", "-ffdx"], cwd=self.workdir)
             got = self.git_text(["rev-parse", "HEAD"], clone)
-            st.add_check("clone is at source HEAD", got == head, f"clone={got} source={head}")
+            st.add_check("clone is at target commit", got == head, f"clone={got} target={head}")
             dirt = self.git_text(["status", "--porcelain"], clone) or ""
             st.add_check("clone clean after reset", dirt == "", dirt[:200])
             leaked = [x for x in (".blood", ".toolchain", ".venv", "HANDOFF", "HANDOFF.md", "verify-output", ".tmp")
@@ -717,12 +756,14 @@ class Harness:
             "path": self.redactor.apply(str(main_repo)),
             "commit": head,
             "branch": branch,
+            "source_ref": ref,
             "source_dirty": bool(dirty) if dirty else False,
             "mode": "no-clone" if self.opts.no_clone else "clean-clone",
         }
         st.metrics.update({
             "commit": head,
             "branch": branch,
+            "source_ref": ref,
             "source_dirty": bool(dirty),
             "mode": "no-clone" if self.opts.no_clone else "clean-clone",
         })
@@ -730,7 +771,7 @@ class Harness:
             if self.opts.no_clone:
                 st.note("source checkout has uncommitted changes (left untouched)")
             else:
-                st.note("source checkout has uncommitted changes; clean clone tests committed HEAD only")
+                st.note("source checkout has uncommitted changes; clean clone tests the selected ref only")
         st.finalize()
         return st
 
@@ -823,20 +864,66 @@ class Harness:
                     out = repo / artifact
                     s.add_check(f"{artifact} binary created", self._executable(out),
                                 f"size={out.stat().st_size if out.is_file() else 0}")
+                if suffix.startswith("test_"):
+                    m = re.search(
+                        r"ok listed=\d+ picked=(\d+) executed=(\d+) passed=(\d+) failed=(\d+) skipped=(\d+) refused=(\d+)",
+                        res.stdout)
+                    expected = self.thresholds.get("offline", {}).get(key, {}).get(suffix)
+                    if m:
+                        counts = {
+                            "picked": int(m.group(1)), "executed": int(m.group(2)),
+                            "passed": int(m.group(3)), "failed": int(m.group(4)),
+                            "skipped": int(m.group(5)), "refused": int(m.group(6)),
+                        }
+                        s.metrics.update(counts)
+                        if expected is not None:
+                            s.add_check(
+                                f"blood test count: passed >= {expected} and failed == 0",
+                                counts["passed"] >= expected and counts["failed"] == 0,
+                                f"passed={counts['passed']} failed={counts['failed']} minimum={expected}",
+                            )
+                    elif expected is not None and res.rc == 0:
+                        s.add_check("blood test summary parsed", False,
+                                    "could not parse blood test summary line")
             s.finalize()
             return s
 
-        blood_step("build_bcpp", "Build bcpp CLI",
-                   [self.blood_path, "build", "bcpp.main", "--release", "-o", "bcpp"] if self.blood_path else [],
-                   artifact="bcpp")
-        blood_step("build_server", "Build llama-blood-server",
-                   [self.blood_path, "build", "llama_blood_server.main", "--release",
-                    "-o", "llama-blood-server"] if self.blood_path else [],
-                   artifact="llama-blood-server")
+        build_bcpp_st = blood_step("build_bcpp", "Build bcpp CLI",
+                                   [self.blood_path, "build", "bcpp.main", "--release", "-o", "bcpp"] if self.blood_path else [],
+                                   artifact="bcpp")
+        build_server_st = blood_step("build_server", "Build llama-blood-server",
+                                     [self.blood_path, "build", "llama_blood_server.main", "--release",
+                                      "-o", "llama-blood-server"] if self.blood_path else [],
+                                     artifact="llama-blood-server")
         blood_step("test_src", "Run LFM3 and d1 Blood unit tests",
                    [self.blood_path, "test", "src", "-k", "lfm3", "-k", "d1", "--release"] if self.blood_path else [])
+        if key == "B":
+            blood_step("test_dory2_kv", "Run Dory2 KV cache Blood unit tests",
+                       [self.blood_path, "test", "src", "-k", "dory2_kv", "--release"] if self.blood_path else [])
+            blood_step("test_cli", "Run CLI Blood unit tests",
+                       [self.blood_path, "test", "src", "-k", "CLI", "--release"] if self.blood_path else [])
         blood_step("test_server", "Run LFM3 server Blood tests",
                    [self.blood_path, "test", "server", "-k", "LFM3", "--release"] if self.blood_path else [])
+
+        script_name = "tests/check_cli_ux.sh" if key == "A" else "tests/check_cli_usage.sh"
+        suffix = "cli_ux" if key == "A" else "cli_usage"
+        needle = "CLI UX PASS" if key == "A" else "CLI USAGE CHECKS PASSED"
+        st = self.new_stage(key, f"{key}.offline.{suffix}", "CLI/server help, usage and exit codes (offline)", "offline")
+        if not (repo / script_name).is_file():
+            st.skip(f"{script_name} not present in this checkout")
+        elif build_bcpp_st.status != PASS or build_server_st.status != PASS:
+            st.skip("bcpp or llama-blood-server build unavailable")
+        else:
+            env = {"BCPP": "./bcpp"}
+            if key == "A":
+                env["SERVER"] = "./llama-blood-server"
+            else:
+                env["SERVER_BIN"] = "./llama-blood-server"
+            res = self.run(st, ["bash", script_name], cwd=repo, env_extra=env)
+            combined = res.stdout + "\n" + res.stderr
+            st.add_check(f"output contains {needle!r}", needle in combined,
+                         self.redactor.apply(tail_text(combined, 200)))
+        st.finalize()
 
     def _find_vulkan_include(self) -> str | None:
         candidates: list[Path] = []
@@ -1729,6 +1816,34 @@ class Harness:
                 self._apply_gate(st, self.rules("B.server_e2e"), obs)
         st.finalize()
 
+        # --- extra HTTP API surface on the live server (/v1/health, completions, responses)
+        st = self.new_stage(key, f"{key}.gpu.server_api", "Live server API surface (/v1/health, completions, responses)", "gpu")
+        if self._gpu_stage_ready(key, st, ("b_dory2",)):
+            if not bin_ok:
+                st.skip(f"llama-blood-server unavailable: {bin_reason}")
+            elif not SERVER_E2E.is_file():
+                st.skip("scripts/server_e2e.py helper not present")
+            else:
+                cfg = self.thresholds.get("B", {}).get("server_api", {})
+                port = self._validate_port(self.port("B"))
+                artifact = self._artifact(key, "server_api.json")
+                res = self.run(st, [sys.executable, str(SERVER_E2E), "--backend", "b",
+                                    "--server", str(repo / "llama-blood-server"),
+                                    "--model", self.models["b_dory2"], "--cwd", str(repo),
+                                    "--port", str(port), "--ctx", str(cfg.get("ctx", 4096)),
+                                    "--out", str(artifact), "--log-dir", str(artifact.parent)],
+                               cwd=repo, lock=True)
+                st.add_check("output contains 'SERVER_E2E_B PASS'",
+                             "SERVER_E2E_B PASS" in (res.stdout + res.stderr), "")
+                passed = None
+                if artifact.is_file():
+                    try:
+                        passed = json.loads(artifact.read_text(encoding="utf-8")).get("passed")
+                    except (OSError, ValueError):
+                        passed = None
+                self._apply_gate(st, self.rules("B.server_api"), {"passed": passed})
+        st.finalize()
+
         # --- m4 benchmarks
         st = self.new_stage(key, f"{key}.gpu.m4", "Dory2 m4 loops/agents benchmarks", "gpu")
         if self._gpu_stage_ready(key, st, ("b_dory2",)):
@@ -2209,6 +2324,19 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--c-weights", default=None, help="C neutrino weights path")
     ap.add_argument("--oracle-official", default=None, help="A official parity oracle JSON")
     ap.add_argument("--oracle-cyber", default=None, help="A Cyber parity oracle JSON")
+    # source/ref overrides for public heads or alternate local checkouts
+    ap.add_argument("--a-repo", default=os.environ.get("A_REPO_DIR"), help="A source repo path (env A_REPO_DIR)")
+    ap.add_argument("--b-repo", default=os.environ.get("B_REPO_DIR"), help="B source repo path (env B_REPO_DIR)")
+    ap.add_argument("--c-repo", default=os.environ.get("C_REPO_DIR"), help="C source repo path (env C_REPO_DIR)")
+    ap.add_argument("--a-ref", default=os.environ.get("A_REF"),
+                    help="A ref/commit to test (default: source public origin/HEAD)")
+    ap.add_argument("--b-ref", default=os.environ.get("B_REF"),
+                    help="B ref/commit to test (default: source public origin/HEAD)")
+    ap.add_argument("--c-ref", default=os.environ.get("C_REF"),
+                    help="C ref/commit to test (default: source public origin/HEAD)")
+    ap.add_argument("--fetch", dest="fetch_source", action="store_true",
+                    default=os.environ.get("HARNESS_FETCH", "") in ("1", "true", "yes"),
+                    help="run git fetch origin in each source repo before resolving its public ref")
     return ap
 
 
@@ -2244,6 +2372,9 @@ def main(argv=None) -> int:
         models={},
         oracles={"official": args.oracle_official, "cyber": args.oracle_cyber},
         thresholds_path=Path(args.thresholds),
+        repo_sources={k: v for k, v in (("A", args.a_repo), ("B", args.b_repo), ("C", args.c_repo)) if v},
+        repo_refs={k: v for k, v in (("A", args.a_ref), ("B", args.b_ref), ("C", args.c_ref)) if v},
+        fetch_source=args.fetch_source,
     )
     for spec in MODEL_SPECS.values():
         setattr(opts, spec["flag"], getattr(args, spec["flag"], None))

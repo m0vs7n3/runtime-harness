@@ -4,9 +4,9 @@
     "name": "runtime-harness",
     "version": "1.0.0",
     "stage": "offline",
-    "started_at": "2027-01-01T07:31:10Z",
-    "finished_at": "2027-01-01T07:32:17Z",
-    "duration_s": 67.005
+    "started_at": "2027-01-01T10:51:03Z",
+    "finished_at": "2027-01-01T10:52:26Z",
+    "duration_s": 82.256
   },
   "options": {
     "root": "<ROOT>",
@@ -58,10 +58,10 @@
   },
   "summary": {
     "status": "PASS",
-    "PASS": 35,
+    "PASS": 39,
     "FAIL": 0,
     "SKIP": 0,
-    "stages": 35
+    "stages": 39
   },
   "repos": {
     "A": {
@@ -69,13 +69,13 @@
       "title": "llama-blood-lfm3 (Vulkan LFM3 + d1)",
       "source": "<ROOT>/llama-blood-lfm3",
       "path": "<WORKDIR>/clones/llama-blood-lfm3",
-      "commit": "2bdf69baa64e486dec9363a19b634749461d7867",
-      "branch": "polish/A",
+      "commit": "db28ec2e3213e0b31fec8e72eb9a08f13ae1b07e",
+      "branch": "main",
       "source_dirty": false,
       "mode": "clean-clone",
       "status": "PASS",
       "summary": {
-        "PASS": 10,
+        "PASS": 11,
         "FAIL": 0,
         "SKIP": 0
       },
@@ -86,13 +86,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.038,
+          "duration_s": 0.06,
           "commands": [
             {
               "command": "git -C <WORKDIR>/clones/llama-blood-lfm3 fetch --no-tags --force <ROOT>/llama-blood-lfm3 '+refs/heads/*:refs/remotes/harness-src/*'",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.013,
+              "duration_s": 0.009,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -100,21 +100,21 @@
               "stderr_tail": ""
             },
             {
-              "command": "git -C <WORKDIR>/clones/llama-blood-lfm3 checkout --force --detach 2bdf69baa64e486dec9363a19b634749461d7867",
+              "command": "git -C <WORKDIR>/clones/llama-blood-lfm3 checkout --force --detach db28ec2e3213e0b31fec8e72eb9a08f13ae1b07e",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.002,
+              "duration_s": 0.021,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "",
-              "stderr_tail": "HEAD is now at 2bdf69b docs: keep README at 220-line budget and sync metrics\n"
+              "stderr_tail": "Previous HEAD position was f445db8 docs(metrics): sync ponytail metrics after UX/DX changes\nHEAD is now at db28ec2 docs: document request limits and sync verification metrics\n"
             },
             {
               "command": "git -C <WORKDIR>/clones/llama-blood-lfm3 clean -ffdx",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.012,
+              "duration_s": 0.014,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -134,9 +134,9 @@
               "detail": "rc=0"
             },
             {
-              "name": "clone is at source HEAD",
+              "name": "clone is at target commit",
               "ok": true,
-              "detail": "clone=2bdf69baa64e486dec9363a19b634749461d7867 source=2bdf69baa64e486dec9363a19b634749461d7867"
+              "detail": "clone=db28ec2e3213e0b31fec8e72eb9a08f13ae1b07e target=db28ec2e3213e0b31fec8e72eb9a08f13ae1b07e"
             },
             {
               "name": "clone clean after reset",
@@ -150,8 +150,9 @@
             }
           ],
           "metrics": {
-            "commit": "2bdf69baa64e486dec9363a19b634749461d7867",
-            "branch": "polish/A",
+            "commit": "db28ec2e3213e0b31fec8e72eb9a08f13ae1b07e",
+            "branch": "main",
+            "source_ref": "main",
             "source_dirty": false,
             "mode": "clean-clone"
           },
@@ -163,13 +164,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.15,
+          "duration_s": 0.155,
           "commands": [
             {
               "command": "/usr/bin/python3 tools/bullshit_scan.py --self-test",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 0.15,
+              "duration_s": 0.154,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -193,13 +194,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 1.631,
+          "duration_s": 1.695,
           "commands": [
             {
-              "command": "/usr/bin/python3 tools/bullshit_scan.py . --check --json <WORKDIR>/artifacts/20270101T073110Z/A/bullshit_scan.json --md <WORKDIR>/artifacts/20270101T073110Z/A/bullshit_scan.md",
+              "command": "/usr/bin/python3 tools/bullshit_scan.py . --check --json <WORKDIR>/artifacts/20270101T105103Z/A/bullshit_scan.json --md <WORKDIR>/artifacts/20270101T105103Z/A/bullshit_scan.md",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 1.631,
+              "duration_s": 1.695,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -215,8 +216,8 @@
             }
           ],
           "metrics": {
-            "report_json": "artifacts/20270101T073110Z/A/bullshit_scan.json",
-            "report_md": "artifacts/20270101T073110Z/A/bullshit_scan.md"
+            "report_json": "artifacts/20270101T105103Z/A/bullshit_scan.json",
+            "report_md": "artifacts/20270101T105103Z/A/bullshit_scan.md"
           },
           "notes": []
         },
@@ -226,13 +227,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.164,
+          "duration_s": 0.174,
           "commands": [
             {
-              "command": "/usr/bin/python3 -m py_compile bench/bench_lfm3.py bench/modal_cuda.py bench/run_bench.py gate0/check.py gate0/make_fixtures.py tests/check_agents.py tests/check_agents_v2.py tests/check_chat.py tests/check_chat_qwen3.py tests/check_cross_backend.py tests/check_generate.py tests/check_greedy.py tests/check_kvstore.py tests/check_lfm3_chat_oracle.py tests/check_lfm3_longctx.py tests/check_lfm3_parity.py tests/check_lfm3_replay.py tests/check_lfm3_template_crosscheck.py tests/check_logits.py tests/check_memcheck.py tests/check_parity_v2.py tests/check_sampler.py tests/check_server.py tests/check_tokenizer.py tests/check_tokenizer_v2.py tests/gen_unicode.py tests/kernel_cases.py tests/kernel_cases_attn.py tests/kernel_cases_cuda.py tests/kernel_cases_v2.py tests/lfm3_common.py tests/ref_numpy.py tests/ref_tokenizer.py tools/bullshit_scan.py",
+              "command": "/usr/bin/python3 -m py_compile bench/bench_lfm3.py bench/modal_cuda.py bench/run_bench.py gate0/check.py gate0/make_fixtures.py tests/check_agents.py tests/check_agents_v2.py tests/check_chat.py tests/check_chat_qwen3.py tests/check_cross_backend.py tests/check_generate.py tests/check_greedy.py tests/check_kvstore.py tests/check_lfm3_chat_oracle.py tests/check_lfm3_longctx.py tests/check_lfm3_parity.py tests/check_lfm3_replay.py tests/check_lfm3_splitk_boundary.py tests/check_lfm3_template_crosscheck.py tests/check_logits.py tests/check_memcheck.py tests/check_parity_v2.py tests/check_sampler.py tests/check_server.py tests/check_tokenizer.py tests/check_tokenizer_v2.py tests/check_v2_scripts.py tests/gen_unicode.py tests/kernel_cases.py tests/kernel_cases_attn.py tests/kernel_cases_cuda.py tests/kernel_cases_v2.py tests/lfm3_common.py tests/ref_numpy.py tests/ref_tokenizer.py tools/bullshit_scan.py",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 0.163,
+              "duration_s": 0.173,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -248,7 +249,7 @@
             }
           ],
           "metrics": {
-            "files": 34
+            "files": 36
           },
           "notes": []
         },
@@ -258,18 +259,18 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 4.795,
+          "duration_s": 5.017,
           "commands": [
             {
               "command": "bash tools/build_vulkan.sh",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 4.794,
+              "duration_s": 5.016,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "Vulkan shaders ok: 65 kernels -> src/kernels/vulkan/vulkan_spirv.h\n",
-              "stderr_tail": "p6ccka/src/lfm3_attn_dec.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_attn_dec_q8.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_attn_q4.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_attn_q4_q8.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_attn_q8.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_conv.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_ffn_gu_q4_K_r1.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_gate.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_kv_store_q8.comp\n/tmp/tmp.9VRCp6ccka/src/lfm3_rms_add_rms.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_bf16_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_bf16_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_bf16_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_f16_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_f16_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_f16_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_0_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_0_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_0_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_1_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_1_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_1_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_K_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_K_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_K_r1h.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q4_K_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q6_K_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q6_K_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q6_K_r1h.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q6_K_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q8_0_r16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q8_0_r1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_dec_q8_0_r8.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_bf16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_f16.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_q4_0.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_q4_1.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_q4_K.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_q6_K.comp\n/tmp/tmp.9VRCp6ccka/src/mul_mm_pre_q8_0.comp\n/tmp/tmp.9VRCp6ccka/src/rms_norm.comp\n/tmp/tmp.9VRCp6ccka/src/rope_q.comp\n/tmp/tmp.9VRCp6ccka/src/rope_q_split.comp\n/tmp/tmp.9VRCp6ccka/src/swiglu.comp\n"
+              "stderr_tail": "Dluu3O/src/lfm3_attn_dec.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_attn_dec_q8.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_attn_q4.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_attn_q4_q8.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_attn_q8.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_conv.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_ffn_gu_q4_K_r1.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_gate.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_kv_store_q8.comp\n/tmp/tmp.iJMrDluu3O/src/lfm3_rms_add_rms.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_bf16_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_bf16_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_bf16_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_f16_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_f16_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_f16_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_0_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_0_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_0_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_1_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_1_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_1_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_K_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_K_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_K_r1h.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q4_K_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q6_K_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q6_K_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q6_K_r1h.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q6_K_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q8_0_r16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q8_0_r1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_dec_q8_0_r8.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_bf16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_f16.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_q4_0.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_q4_1.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_q4_K.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_q6_K.comp\n/tmp/tmp.iJMrDluu3O/src/mul_mm_pre_q8_0.comp\n/tmp/tmp.iJMrDluu3O/src/rms_norm.comp\n/tmp/tmp.iJMrDluu3O/src/rope_q.comp\n/tmp/tmp.iJMrDluu3O/src/rope_q_split.comp\n/tmp/tmp.iJMrDluu3O/src/swiglu.comp\n"
             }
           ],
           "checks": [
@@ -296,13 +297,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.767,
+          "duration_s": 3.082,
           "commands": [
             {
               "command": "<BLOOD> check",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 2.767,
+              "duration_s": 3.081,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -326,13 +327,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.313,
+          "duration_s": 2.364,
           "commands": [
             {
               "command": "<BLOOD> build bcpp.main --release -o bcpp",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 2.312,
+              "duration_s": 2.364,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -349,7 +350,7 @@
             {
               "name": "bcpp binary created",
               "ok": true,
-              "detail": "size=2596784"
+              "detail": "size=2627952"
             }
           ],
           "metrics": {},
@@ -361,13 +362,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.682,
+          "duration_s": 2.739,
           "commands": [
             {
               "command": "<BLOOD> build llama_blood_server.main --release -o llama-blood-server",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 2.682,
+              "duration_s": 2.739,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -384,7 +385,7 @@
             {
               "name": "llama-blood-server binary created",
               "ok": true,
-              "detail": "size=3037040"
+              "detail": "size=3126064"
             }
           ],
           "metrics": {},
@@ -396,17 +397,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 1.556,
+          "duration_s": 1.558,
           "commands": [
             {
               "command": "<BLOOD> test src -k lfm3 -k d1 --release",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 1.556,
+              "duration_s": 1.557,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "ok listed=0 picked=16 executed=16 passed=16 failed=0 skipped=0 refused=0\n",
+              "stdout_tail": "ok listed=0 picked=18 executed=18 passed=18 failed=0 skipped=0 refused=0\n",
               "stderr_tail": "<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n"
             }
           ],
@@ -415,9 +416,21 @@
               "name": "command exit 0: <BLOOD> test src",
               "ok": true,
               "detail": "rc=0"
+            },
+            {
+              "name": "blood test count: passed >= 18 and failed == 0",
+              "ok": true,
+              "detail": "passed=18 failed=0 minimum=18"
             }
           ],
-          "metrics": {},
+          "metrics": {
+            "picked": 18,
+            "executed": 18,
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "refused": 0
+          },
           "notes": []
         },
         {
@@ -426,17 +439,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 1.471,
+          "duration_s": 1.608,
           "commands": [
             {
               "command": "<BLOOD> test server -k LFM3 --release",
               "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
               "exit_code": 0,
-              "duration_s": 1.471,
+              "duration_s": 1.607,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0\n",
+              "stdout_tail": "ok listed=0 picked=22 executed=22 passed=22 failed=0 skipped=0 refused=0\n",
               "stderr_tail": "<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n"
             }
           ],
@@ -445,6 +458,53 @@
               "name": "command exit 0: <BLOOD> test server",
               "ok": true,
               "detail": "rc=0"
+            },
+            {
+              "name": "blood test count: passed >= 18 and failed == 0",
+              "ok": true,
+              "detail": "passed=22 failed=0 minimum=18"
+            }
+          ],
+          "metrics": {
+            "picked": 22,
+            "executed": 22,
+            "passed": 22,
+            "failed": 0,
+            "skipped": 0,
+            "refused": 0
+          },
+          "notes": []
+        },
+        {
+          "id": "A.offline.cli_ux",
+          "title": "CLI/server help, usage and exit codes (offline)",
+          "stage": "offline",
+          "status": "PASS",
+          "reason": "",
+          "duration_s": 0.242,
+          "commands": [
+            {
+              "command": "bash tests/check_cli_ux.sh",
+              "cwd": "<WORKDIR>/clones/llama-blood-lfm3",
+              "exit_code": 0,
+              "duration_s": 0.242,
+              "timed_out": false,
+              "locked": false,
+              "status": "PASS",
+              "stdout_tail": "ok   bcpp --help\nok   bcpp -h\nok   bcpp help\nok   bcpp (no args)\nok   bcpp help lfm3\nok   bcpp help d1\nok   bcpp help lfm3-agents\nok   bcpp help generate\nok   bcpp help agents\nok   argv0-aware help\nok   argv0-aware version\nok   bcpp --version\nok   bcpp -V\nok   selfcheck --help\nok   info --help\nok   tokenize --help\nok   generate --help\nok   lfm3 --help\nok   lfm3 -h\nok   lfm3 MODEL --help\nok   lfm3-agents --help\nok   d1 --help\nok   agents --help\nok   unknown command\nok   help unknown command\nok   info missing model\nok   tokenize missing file\nok   generate missing model\nok   generate missing prompt\nok   generate missing -n\nok   generate bad sampling value\nok   generate unknown option\nok   agents missing model\nok   agents missing prefix\nok   lfm3 missing model\nok   lfm3 option before model\nok   lfm3 missing prompt\nok   lfm3 missing -n\nok   lfm3 n zero\nok   lfm3 prompt and file\nok   lfm3 bad -n\nok   lfm3 unknown option\nok   lfm3 bad temp\nok   lfm3 ctx zero\nok   lfm3 chat-only flags\nok   lfm3-agents missing model\nok   lfm3-agents missing prefix\nok   lfm3-agents missing suffixes\nok   lfm3-agents missing -n\nok   lfm3-agents n zero\nok   lfm3-agents unknown option\nok   d1 missing model\nok   d1 missing request\nok   d1 state options exclusive\nok   d1 bad set size\nok   d1 unknown option\nok   d1 missing request file\nok   lfm3 missing prompt file\nok   lfm3 missing tools file\nok   generate missing prompt file\nok   info missing model file\nok   server --help\nok   server -h\nok   server no args\nok   server --version\nok   server option before model\nok   server unknown option\nok   server missing value\nok   server bad port\nok   server missing model file\nCLI UX PASS\n",
+              "stderr_tail": ""
+            }
+          ],
+          "checks": [
+            {
+              "name": "command exit 0: bash tests/check_cli_ux.sh",
+              "ok": true,
+              "detail": "rc=0"
+            },
+            {
+              "name": "output contains 'CLI UX PASS'",
+              "ok": true,
+              "detail": "rver -h\nok   server no args\nok   server --version\nok   server option before model\nok   server unknown option\nok   server missing value\nok   server bad port\nok   server missing model file\nCLI UX PASS\n\n"
             }
           ],
           "metrics": {},
@@ -457,13 +517,13 @@
       "title": "llama-blood-dory2 (Vulkan Dory2 4B + LFM3/d1)",
       "source": "<ROOT>/llama-blood-dory2",
       "path": "<WORKDIR>/clones/llama-blood-dory2",
-      "commit": "3c3417f0afc71aba6e35f6a827f799b8085ea662",
-      "branch": "polish/B2",
+      "commit": "fc69a1959b2626f4bfcf287c748b161683ed1c2e",
+      "branch": "main",
       "source_dirty": false,
       "mode": "clean-clone",
       "status": "PASS",
       "summary": {
-        "PASS": 10,
+        "PASS": 13,
         "FAIL": 0,
         "SKIP": 0
       },
@@ -474,35 +534,35 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.039,
+          "duration_s": 0.067,
           "commands": [
             {
               "command": "git -C <WORKDIR>/clones/llama-blood-dory2 fetch --no-tags --force <ROOT>/llama-blood-dory2 '+refs/heads/*:refs/remotes/harness-src/*'",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.012,
+              "duration_s": 0.018,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "",
-              "stderr_tail": ""
+              "stderr_tail": "From <ROOT>/llama-blood-dory2\n   72bf6bb..ecd35d7  improve/dory2-r8-perf2 -> harness-src/improve/dory2-r8-perf2\n"
             },
             {
-              "command": "git -C <WORKDIR>/clones/llama-blood-dory2 checkout --force --detach 3c3417f0afc71aba6e35f6a827f799b8085ea662",
+              "command": "git -C <WORKDIR>/clones/llama-blood-dory2 checkout --force --detach fc69a1959b2626f4bfcf287c748b161683ed1c2e",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.003,
+              "duration_s": 0.024,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "",
-              "stderr_tail": "HEAD is now at 3c3417f docs(dory2): archive historical docs and add docs/README.md index\n"
+              "stderr_tail": "Previous HEAD position was 218569d docs(metrics): record UX/DX verification, LOC gap, and test counts honestly\nHEAD is now at fc69a19 docs: document structural request limits and CPU verification metrics\n"
             },
             {
               "command": "git -C <WORKDIR>/clones/llama-blood-dory2 clean -ffdx",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.014,
+              "duration_s": 0.013,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -522,9 +582,9 @@
               "detail": "rc=0"
             },
             {
-              "name": "clone is at source HEAD",
+              "name": "clone is at target commit",
               "ok": true,
-              "detail": "clone=3c3417f0afc71aba6e35f6a827f799b8085ea662 source=3c3417f0afc71aba6e35f6a827f799b8085ea662"
+              "detail": "clone=fc69a1959b2626f4bfcf287c748b161683ed1c2e target=fc69a1959b2626f4bfcf287c748b161683ed1c2e"
             },
             {
               "name": "clone clean after reset",
@@ -538,8 +598,9 @@
             }
           ],
           "metrics": {
-            "commit": "3c3417f0afc71aba6e35f6a827f799b8085ea662",
-            "branch": "polish/B2",
+            "commit": "fc69a1959b2626f4bfcf287c748b161683ed1c2e",
+            "branch": "main",
+            "source_ref": "main",
             "source_dirty": false,
             "mode": "clean-clone"
           },
@@ -551,13 +612,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.159,
+          "duration_s": 0.16,
           "commands": [
             {
               "command": "/usr/bin/python3 tools/bullshit_scan.py --self-test",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 0.158,
+              "duration_s": 0.16,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -581,17 +642,17 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.457,
+          "duration_s": 2.534,
           "commands": [
             {
-              "command": "/usr/bin/python3 tools/bullshit_scan.py . --check --json <WORKDIR>/artifacts/20270101T073110Z/B/bullshit_scan.json --md <WORKDIR>/artifacts/20270101T073110Z/B/bullshit_scan.md",
+              "command": "/usr/bin/python3 tools/bullshit_scan.py . --check --json <WORKDIR>/artifacts/20270101T105103Z/B/bullshit_scan.json --md <WORKDIR>/artifacts/20270101T105103Z/B/bullshit_scan.md",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 2.457,
+              "duration_s": 2.534,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "findings=0 suppressed=49\n",
+              "stdout_tail": "findings=0 suppressed=47\n",
               "stderr_tail": ""
             }
           ],
@@ -603,8 +664,8 @@
             }
           ],
           "metrics": {
-            "report_json": "artifacts/20270101T073110Z/B/bullshit_scan.json",
-            "report_md": "artifacts/20270101T073110Z/B/bullshit_scan.md"
+            "report_json": "artifacts/20270101T105103Z/B/bullshit_scan.json",
+            "report_md": "artifacts/20270101T105103Z/B/bullshit_scan.md"
           },
           "notes": []
         },
@@ -614,13 +675,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.173,
+          "duration_s": 0.181,
           "commands": [
             {
               "command": "/usr/bin/python3 -m py_compile bench/bench_baseline.py bench/bench_lfm3.py bench/dory2_common.py bench/eval_dory2_kv.py bench/eval_dory2_m4.py bench/modal_cuda.py bench/record_dory2_oracle.py bench/run_bench.py bench/verify_dory2_parity.py bench/verify_dory2_server.py gate0/check.py gate0/make_fixtures.py tests/check_agents.py tests/check_agents_v2.py tests/check_chat.py tests/check_chat_qwen3.py tests/check_cross_backend.py tests/check_dory2_tokenizer.py tests/check_generate.py tests/check_greedy.py tests/check_kvstore.py tests/check_lfm3_chat_oracle.py tests/check_lfm3_longctx.py tests/check_lfm3_parity.py tests/check_lfm3_replay.py tests/check_lfm3_template_crosscheck.py tests/check_logits.py tests/check_memcheck.py tests/check_parity_v2.py tests/check_sampler.py tests/check_server.py tests/check_tokenizer.py tests/check_tokenizer_v2.py tests/compare_dory2_parity.py tests/gen_unicode.py tests/kernel_cases.py tests/kernel_cases_attn.py tests/kernel_cases_cuda.py tests/kernel_cases_v2.py tests/lfm3_common.py tests/ref_numpy.py tests/ref_tokenizer.py tools/bullshit_scan.py tools/inspect_dory2_gguf.py",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 0.172,
+              "duration_s": 0.179,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -646,18 +707,18 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 4.858,
+          "duration_s": 5.32,
           "commands": [
             {
               "command": "bash tools/build_vulkan.sh",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 4.858,
+              "duration_s": 5.32,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "Vulkan shaders ok: 69 kernels -> src/kernels/vulkan/vulkan_spirv.h\n",
-              "stderr_tail": "tmp/tmp.LeJ0luaFsO/src/embed_bf16.comp\n/tmp/tmp.LeJ0luaFsO/src/embed_f16.comp\n/tmp/tmp.LeJ0luaFsO/src/embed_q4_0.comp\n/tmp/tmp.LeJ0luaFsO/src/embed_q4_K.comp\n/tmp/tmp.LeJ0luaFsO/src/embed_q6_K.comp\n/tmp/tmp.LeJ0luaFsO/src/embed_q8_0.comp\n/tmp/tmp.LeJ0luaFsO/src/kv_store.comp\n/tmp/tmp.LeJ0luaFsO/src/kv_store_split.comp\n/tmp/tmp.LeJ0luaFsO/src/lfm3_attn.comp\n/tmp/tmp.LeJ0luaFsO/src/lfm3_attn_dec.comp\n/tmp/tmp.LeJ0luaFsO/src/lfm3_attn_q4.comp\n/tmp/tmp.LeJ0luaFsO/src/lfm3_conv.comp\n/tmp/tmp.LeJ0luaFsO/src/lfm3_gate.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_bf16_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_bf16_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_bf16_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_f16_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_f16_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_f16_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_0_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_0_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_0_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_1_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_1_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_1_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_K_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_K_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q4_K_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q6_K_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q6_K_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q6_K_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q8_0_r16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q8_0_r1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_dec_q8_0_r8.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_bf16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_f16.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_q4_0.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_q4_1.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_q4_K.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_q6_K.comp\n/tmp/tmp.LeJ0luaFsO/src/mul_mm_pre_q8_0.comp\n/tmp/tmp.LeJ0luaFsO/src/rms_norm.comp\n/tmp/tmp.LeJ0luaFsO/src/rope_q.comp\n/tmp/tmp.LeJ0luaFsO/src/rope_q_split.comp\n/tmp/tmp.LeJ0luaFsO/src/swiglu.comp\n"
+              "stderr_tail": "tmp/tmp.CVhQUs9pj4/src/embed_bf16.comp\n/tmp/tmp.CVhQUs9pj4/src/embed_f16.comp\n/tmp/tmp.CVhQUs9pj4/src/embed_q4_0.comp\n/tmp/tmp.CVhQUs9pj4/src/embed_q4_K.comp\n/tmp/tmp.CVhQUs9pj4/src/embed_q6_K.comp\n/tmp/tmp.CVhQUs9pj4/src/embed_q8_0.comp\n/tmp/tmp.CVhQUs9pj4/src/kv_store.comp\n/tmp/tmp.CVhQUs9pj4/src/kv_store_split.comp\n/tmp/tmp.CVhQUs9pj4/src/lfm3_attn.comp\n/tmp/tmp.CVhQUs9pj4/src/lfm3_attn_dec.comp\n/tmp/tmp.CVhQUs9pj4/src/lfm3_attn_q4.comp\n/tmp/tmp.CVhQUs9pj4/src/lfm3_conv.comp\n/tmp/tmp.CVhQUs9pj4/src/lfm3_gate.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_bf16_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_bf16_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_bf16_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_f16_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_f16_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_f16_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_0_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_0_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_0_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_1_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_1_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_1_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_K_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_K_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q4_K_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q6_K_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q6_K_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q6_K_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q8_0_r16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q8_0_r1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_dec_q8_0_r8.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_bf16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_f16.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_q4_0.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_q4_1.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_q4_K.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_q6_K.comp\n/tmp/tmp.CVhQUs9pj4/src/mul_mm_pre_q8_0.comp\n/tmp/tmp.CVhQUs9pj4/src/rms_norm.comp\n/tmp/tmp.CVhQUs9pj4/src/rope_q.comp\n/tmp/tmp.CVhQUs9pj4/src/rope_q_split.comp\n/tmp/tmp.CVhQUs9pj4/src/swiglu.comp\n"
             }
           ],
           "checks": [
@@ -684,13 +745,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.844,
+          "duration_s": 2.933,
           "commands": [
             {
               "command": "<BLOOD> check",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 2.844,
+              "duration_s": 2.933,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -714,13 +775,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.321,
+          "duration_s": 2.452,
           "commands": [
             {
               "command": "<BLOOD> build bcpp.main --release -o bcpp",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 2.321,
+              "duration_s": 2.451,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -737,7 +798,7 @@
             {
               "name": "bcpp binary created",
               "ok": true,
-              "detail": "size=2847280"
+              "detail": "size=2889328"
             }
           ],
           "metrics": {},
@@ -749,13 +810,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 2.46,
+          "duration_s": 2.681,
           "commands": [
             {
               "command": "<BLOOD> build llama_blood_server.main --release -o llama-blood-server",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 2.459,
+              "duration_s": 2.681,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -772,7 +833,7 @@
             {
               "name": "llama-blood-server binary created",
               "ok": true,
-              "detail": "size=3247984"
+              "detail": "size=3338032"
             }
           ],
           "metrics": {},
@@ -784,13 +845,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 1.426,
+          "duration_s": 1.589,
           "commands": [
             {
               "command": "<BLOOD> test src -k lfm3 -k d1 --release",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 1.426,
+              "duration_s": 1.589,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -803,9 +864,105 @@
               "name": "command exit 0: <BLOOD> test src",
               "ok": true,
               "detail": "rc=0"
+            },
+            {
+              "name": "blood test count: passed >= 15 and failed == 0",
+              "ok": true,
+              "detail": "passed=15 failed=0 minimum=15"
             }
           ],
-          "metrics": {},
+          "metrics": {
+            "picked": 15,
+            "executed": 15,
+            "passed": 15,
+            "failed": 0,
+            "skipped": 0,
+            "refused": 0
+          },
+          "notes": []
+        },
+        {
+          "id": "B.offline.test_dory2_kv",
+          "title": "Run Dory2 KV cache Blood unit tests",
+          "stage": "offline",
+          "status": "PASS",
+          "reason": "",
+          "duration_s": 1.306,
+          "commands": [
+            {
+              "command": "<BLOOD> test src -k dory2_kv --release",
+              "cwd": "<WORKDIR>/clones/llama-blood-dory2",
+              "exit_code": 0,
+              "duration_s": 1.306,
+              "timed_out": false,
+              "locked": false,
+              "status": "PASS",
+              "stdout_tail": "ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0\n",
+              "stderr_tail": "<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n"
+            }
+          ],
+          "checks": [
+            {
+              "name": "command exit 0: <BLOOD> test src",
+              "ok": true,
+              "detail": "rc=0"
+            },
+            {
+              "name": "blood test count: passed >= 5 and failed == 0",
+              "ok": true,
+              "detail": "passed=5 failed=0 minimum=5"
+            }
+          ],
+          "metrics": {
+            "picked": 5,
+            "executed": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "refused": 0
+          },
+          "notes": []
+        },
+        {
+          "id": "B.offline.test_cli",
+          "title": "Run CLI Blood unit tests",
+          "stage": "offline",
+          "status": "PASS",
+          "reason": "",
+          "duration_s": 0.301,
+          "commands": [
+            {
+              "command": "<BLOOD> test src -k CLI --release",
+              "cwd": "<WORKDIR>/clones/llama-blood-dory2",
+              "exit_code": 0,
+              "duration_s": 0.3,
+              "timed_out": false,
+              "locked": false,
+              "status": "PASS",
+              "stdout_tail": "ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0\n",
+              "stderr_tail": "<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n"
+            }
+          ],
+          "checks": [
+            {
+              "name": "command exit 0: <BLOOD> test src",
+              "ok": true,
+              "detail": "rc=0"
+            },
+            {
+              "name": "blood test count: passed >= 5 and failed == 0",
+              "ok": true,
+              "detail": "passed=5 failed=0 minimum=5"
+            }
+          ],
+          "metrics": {
+            "picked": 5,
+            "executed": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "refused": 0
+          },
           "notes": []
         },
         {
@@ -814,17 +971,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.376,
+          "duration_s": 1.659,
           "commands": [
             {
               "command": "<BLOOD> test server -k LFM3 --release",
               "cwd": "<WORKDIR>/clones/llama-blood-dory2",
               "exit_code": 0,
-              "duration_s": 0.376,
+              "duration_s": 1.659,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "ok listed=0 picked=7 executed=7 passed=7 failed=0 skipped=0 refused=0\n",
+              "stdout_tail": "ok listed=0 picked=30 executed=30 passed=30 failed=0 skipped=0 refused=0\n",
               "stderr_tail": "<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n<HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld: /tmp/opencode/tools/lib/libxml2.so.2: no version information available (required by <HOME>/.local/share/swiftly/toolchains/6.4.1/usr/bin/ld.lld)\n"
             }
           ],
@@ -833,6 +990,53 @@
               "name": "command exit 0: <BLOOD> test server",
               "ok": true,
               "detail": "rc=0"
+            },
+            {
+              "name": "blood test count: passed >= 24 and failed == 0",
+              "ok": true,
+              "detail": "passed=30 failed=0 minimum=24"
+            }
+          ],
+          "metrics": {
+            "picked": 30,
+            "executed": 30,
+            "passed": 30,
+            "failed": 0,
+            "skipped": 0,
+            "refused": 0
+          },
+          "notes": []
+        },
+        {
+          "id": "B.offline.cli_usage",
+          "title": "CLI/server help, usage and exit codes (offline)",
+          "stage": "offline",
+          "status": "PASS",
+          "reason": "",
+          "duration_s": 0.117,
+          "commands": [
+            {
+              "command": "bash tests/check_cli_usage.sh",
+              "cwd": "<WORKDIR>/clones/llama-blood-dory2",
+              "exit_code": 0,
+              "duration_s": 0.117,
+              "timed_out": false,
+              "locked": false,
+              "status": "PASS",
+              "stdout_tail": "ok   bcpp --help\nok   bcpp help\nok   bcpp (no args)\nok   bcpp --version\nok   bcpp selfcheck --help\nok   bcpp info --help\nok   bcpp tokenize --help\nok   bcpp generate --help\nok   bcpp agents --help\nok   bcpp lfm3 --help\nok   bcpp lfm3-agents --help\nok   bcpp dory2 --help\nok   bcpp dory2-agents --help\nok   bcpp d1 --help\nok   bcpp dory2 --help\nok   bcpp dory2 MODEL --help\nok   bcpp help dory2\nok   bcpp nope\nok   bcpp dory2 (missing MODEL)\nok   bcpp dory2 (missing prompt)\nok   bcpp dory2 bad kv-mode\nok   bcpp dory2 bad kv-quant\nok   bcpp dory2 bad loops\nok   bcpp dory2 unknown flag\nok   bcpp dory2-agents missing args\nok   bcpp dory2-agents bad loops\nok   bcpp lfm3 missing args\nok   bcpp d1 missing request\nok   server --help\nok   server help\nok   server (no args)\nok   server --version\nok   server unknown option\nok   server unknown model flag\nok   server missing model value\nok   server bad loops\nCLI USAGE CHECKS PASSED\n",
+              "stderr_tail": ""
+            }
+          ],
+          "checks": [
+            {
+              "name": "command exit 0: bash tests/check_cli_usage.sh",
+              "ok": true,
+              "detail": "rc=0"
+            },
+            {
+              "name": "output contains 'CLI USAGE CHECKS PASSED'",
+              "ok": true,
+              "detail": "p\nok   server help\nok   server (no args)\nok   server --version\nok   server unknown option\nok   server unknown model flag\nok   server missing model value\nok   server bad loops\nCLI USAGE CHECKS PASSED\n\n"
             }
           ],
           "metrics": {},
@@ -845,8 +1049,8 @@
       "title": "neutrino-linux (CMake/Ninja Neutrino-2)",
       "source": "<ROOT>/neutrino-linux",
       "path": "<WORKDIR>/clones/neutrino-linux",
-      "commit": "b2842ff794f55cd1f8fb12cdd135d8f1ff81c524",
-      "branch": "polish/C2",
+      "commit": "3bb2ede78b6ecd51c3f9bc4d6392e72826e44987",
+      "branch": "master",
       "source_dirty": false,
       "mode": "clean-clone",
       "status": "PASS",
@@ -862,13 +1066,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.016,
+          "duration_s": 0.218,
           "commands": [
             {
               "command": "git -C <WORKDIR>/clones/neutrino-linux fetch --no-tags --force <ROOT>/neutrino-linux '+refs/heads/*:refs/remotes/harness-src/*'",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.006,
+              "duration_s": 0.009,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -876,21 +1080,21 @@
               "stderr_tail": ""
             },
             {
-              "command": "git -C <WORKDIR>/clones/neutrino-linux checkout --force --detach b2842ff794f55cd1f8fb12cdd135d8f1ff81c524",
+              "command": "git -C <WORKDIR>/clones/neutrino-linux checkout --force --detach 3bb2ede78b6ecd51c3f9bc4d6392e72826e44987",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.001,
+              "duration_s": 0.196,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "",
-              "stderr_tail": "HEAD is now at b2842ff docs: sync C2 verification LOC and scanner counts\n"
+              "stderr_tail": "HEAD is now at 3bb2ede Improve CLI UX, help/validation and docs (#6)\n"
             },
             {
               "command": "git -C <WORKDIR>/clones/neutrino-linux clean -ffdx",
               "cwd": "<WORKDIR>",
               "exit_code": 0,
-              "duration_s": 0.002,
+              "duration_s": 0.003,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -910,9 +1114,9 @@
               "detail": "rc=0"
             },
             {
-              "name": "clone is at source HEAD",
+              "name": "clone is at target commit",
               "ok": true,
-              "detail": "clone=b2842ff794f55cd1f8fb12cdd135d8f1ff81c524 source=b2842ff794f55cd1f8fb12cdd135d8f1ff81c524"
+              "detail": "clone=3bb2ede78b6ecd51c3f9bc4d6392e72826e44987 target=3bb2ede78b6ecd51c3f9bc4d6392e72826e44987"
             },
             {
               "name": "clone clean after reset",
@@ -926,8 +1130,9 @@
             }
           ],
           "metrics": {
-            "commit": "b2842ff794f55cd1f8fb12cdd135d8f1ff81c524",
-            "branch": "polish/C2",
+            "commit": "3bb2ede78b6ecd51c3f9bc4d6392e72826e44987",
+            "branch": "master",
+            "source_ref": "master",
             "source_dirty": false,
             "mode": "clean-clone"
           },
@@ -939,13 +1144,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.154,
+          "duration_s": 0.156,
           "commands": [
             {
               "command": "/usr/bin/python3 tools/bullshit_scan.py --self-test",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.154,
+              "duration_s": 0.156,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -969,17 +1174,17 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.872,
+          "duration_s": 0.91,
           "commands": [
             {
-              "command": "/usr/bin/python3 tools/bullshit_scan.py . --check --json <WORKDIR>/artifacts/20270101T073110Z/C/bullshit_scan.json --md <WORKDIR>/artifacts/20270101T073110Z/C/bullshit_scan.md",
+              "command": "/usr/bin/python3 tools/bullshit_scan.py . --check --json <WORKDIR>/artifacts/20270101T105103Z/C/bullshit_scan.json --md <WORKDIR>/artifacts/20270101T105103Z/C/bullshit_scan.md",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.872,
+              "duration_s": 0.909,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "findings=0 suppressed=25\n",
+              "stdout_tail": "findings=0 suppressed=24\n",
               "stderr_tail": ""
             }
           ],
@@ -991,8 +1196,8 @@
             }
           ],
           "metrics": {
-            "report_json": "artifacts/20270101T073110Z/C/bullshit_scan.json",
-            "report_md": "artifacts/20270101T073110Z/C/bullshit_scan.md"
+            "report_json": "artifacts/20270101T105103Z/C/bullshit_scan.json",
+            "report_md": "artifacts/20270101T105103Z/C/bullshit_scan.md"
           },
           "notes": []
         },
@@ -1002,13 +1207,13 @@
           "stage": "static",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.177,
+          "duration_s": 0.184,
           "commands": [
             {
               "command": "/usr/bin/python3 -m py_compile scripts/needle_test.py tests/fake_weights.py tests/parity_runner.py tests/test_deep.py tests/test_frontend.py tests/test_fuzz.py tests/test_harness.py tests/test_parity.py tests/test_security.py tests/test_server.py tests/test_support.py tools/bullshit_scan.py tools/inspect_weights.py tools/neutrino.py",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.175,
+              "duration_s": 0.183,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -1034,7 +1239,7 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.257,
+          "duration_s": 0.24,
           "commands": [],
           "checks": [
             {
@@ -1052,13 +1257,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.289,
+          "duration_s": 0.351,
           "commands": [
             {
               "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INCLUDE_PATH=<ROOT>/llama-blood-dory2/.toolchain/vulkan-headers/usr/include -DVulkan_INCLUDE_DIR=<ROOT>/llama-blood-dory2/.toolchain/vulkan-headers/usr/include",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.289,
+              "duration_s": 0.351,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -1084,17 +1289,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 3.141,
+          "duration_s": 3.066,
           "commands": [
             {
               "command": "cmake --build build -j 4",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 3.141,
+              "duration_s": 3.066,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "                                        ^\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::waitSemaphoreCount\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pWaitSemaphores\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pWaitDstStageMask\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::commandBufferCount\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pCommandBuffers\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::signalSemaphoreCount\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pSignalSemaphores\u2019 [-Wmissing-field-initializers]\n[44/54] Linking CXX static library libneutrino_core.a\n[45/54] Building CXX object CMakeFiles/test_vulkan.dir/tests/test_vulkan.cpp.o\n[46/54] Linking CXX shared library libneutrino_ffi.so\n[47/54] Building CXX object CMakeFiles/neutrino_cpu.dir/src/main_cpu.cpp.o\n[48/54] Linking CXX executable test_kernels\n[49/54] Linking CXX executable neutrino_cpu\n[50/54] Linking CXX executable test_vulkan\n[51/54] Building CXX object CMakeFiles/bench_graph.dir/tests/bench_graph.cpp.o\n[52/54] Building CXX object CMakeFiles/test_graph.dir/tests/test_graph.cpp.o\n[53/54] Linking CXX executable bench_graph\n[54/54] Linking CXX executable test_graph\n",
+              "stdout_tail": "utrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::waitSemaphoreCount\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pWaitSemaphores\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pWaitDstStageMask\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::commandBufferCount\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pCommandBuffers\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::signalSemaphoreCount\u2019 [-Wmissing-field-initializers]\n<WORKDIR>/clones/neutrino-linux/src/vulkan_backend.cpp:1654:52: warning: missing initializer for member \u2018VkSubmitInfo::pSignalSemaphores\u2019 [-Wmissing-field-initializers]\n[43/54] Building CXX object CMakeFiles/test_kernels.dir/tests/test_kernels.cpp.o\n[44/54] Linking CXX static library libneutrino_core.a\n[45/54] Building CXX object CMakeFiles/test_vulkan.dir/tests/test_vulkan.cpp.o\n[46/54] Linking CXX shared library libneutrino_ffi.so\n[47/54] Linking CXX executable test_kernels\n[48/54] Linking CXX executable test_vulkan\n[49/54] Building CXX object CMakeFiles/bench_graph.dir/tests/bench_graph.cpp.o\n[50/54] Building CXX object CMakeFiles/neutrino_cpu.dir/src/main_cpu.cpp.o\n[51/54] Linking CXX executable bench_graph\n[52/54] Linking CXX executable neutrino_cpu\n[53/54] Building CXX object CMakeFiles/test_graph.dir/tests/test_graph.cpp.o\n[54/54] Linking CXX executable test_graph\n",
               "stderr_tail": ""
             }
           ],
@@ -1129,13 +1334,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 3.025,
+          "duration_s": 3.023,
           "commands": [
             {
               "command": "sh scripts/validate_shaders.sh",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 3.024,
+              "duration_s": 3.023,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -1189,18 +1394,18 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.529,
+          "duration_s": 2.645,
           "commands": [
             {
               "command": "<C_PYTHON> tests/test_frontend.py",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.529,
+              "duration_s": 2.645,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "frontend tests passed\n",
-              "stderr_tail": ""
+              "stderr_tail": "=2 finish_reason=stop\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 400 10.2ms req=f5e1bbcf33274a73 error_code=context_length_exceeded\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 400 23.9ms req=05784d5f5be44d60 error_code=context_length_exceeded\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 400 24.0ms req=dcb506c513434340 error_code=context_length_exceeded\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 400 45.6ms req=d683e3dd1e724e4f error_code=context_length_exceeded\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 400 46.6ms req=b745abe340564a9d error_code=context_length_exceeded\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 400 55.6ms req=c5e81ab86ab64126 error_code=context_length_exceeded\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 81.7ms req=85043b9a2d5e4771 stream=False queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 499 250.7ms req=f4d34d18607e4a62 stream=False client_disconnected=True\n[neutrino] 127.0.0.1 GET /health -> 200 0.4ms req=0aacbce62b644b55\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 258.8ms req=9c46d622dc9a4c08 stream=False queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\n[neutrino] 127.0.0.1 POST /v1/responses -> 200 2.9ms req=d10355b3b57c4c8c stream=True queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 502.3ms req=2bc66e922582445f stream=False queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 503.0ms req=8cc6e766585941b1 stream=False queue_wait_ms=500.8 prompt_tokens=35 completion_tokens=2 finish_reason=stop\n[neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 21.0ms req=08bfa4630aa049f1 stream=True queue_wait_ms=0.0 cancelled=True\n[neutrino] 127.0.0.1 POST /v1/responses -> 200 21.1ms req=333cf0a4f0414114 stream=True queue_wait_ms=0.0 cancelled=True\n"
             }
           ],
           "checks": [
@@ -1219,17 +1424,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.077,
+          "duration_s": 0.334,
           "commands": [
             {
               "command": "<C_PYTHON> tests/test_fuzz.py",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.077,
+              "duration_s": 0.334,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "[fuzz] real weights not present; skipping real-header cases\n[fuzz] empty: clean error: file too small\n[fuzz] short_magic: clean error: file too small\n[fuzz] bad_magic: clean error: invalid magic (expected FV51MAC1)\n[fuzz] bad_header_len: clean error: header exceeds file size\n[fuzz] missing_file: clean error: failed to open /tmp/neutrino-fuzz-0wdczx1v/does-not-exist.weights\nFUZZ TESTS PASSED\n",
+              "stdout_tail": "er 1 (limit 32768)\n[fuzz] row_tier2_at_limit: clean error: malformed weights: embed.row_of_tok[3]=150848 out of range for tier 2 (limit 150848)\n[fuzz] row_tier3_at_limit: clean error: malformed weights: embed.row_of_tok[4]=58 out of range for tier 3 (limit 58)\n[fuzz] row_tier0_max: clean error: malformed weights: embed.row_of_tok[5]=4294967295 out of range for tier 0 (limit 16384)\n[fuzz] valid embedding boundaries: accepted\n[fuzz] numeric config_1e999: clean error: JSON parse error: non-finite or invalid number\n[fuzz] numeric config_nan: clean error: JSON parse error: unexpected char: N\n[fuzz] numeric config_neg_nan: clean error: JSON parse error: bad number\n[fuzz] numeric config_fractional: clean error: malformed manifest: invalid numeric value for hidden_size\n[fuzz] numeric config_overflow_u32: clean error: malformed manifest: invalid numeric value for hidden_size\n[fuzz] numeric config_negative: clean error: malformed manifest: invalid numeric value for hidden_size\n[fuzz] numeric eos_overflow: clean error: JSON parse error: non-finite or invalid number\n[fuzz] numeric float_1e300: clean error: malformed manifest: invalid numeric value for qk_l2_clip_threshold\n[fuzz] numeric offset_1e999: clean error: JSON parse error: non-finite or invalid number\n[fuzz] numeric offset_fractional: clean error: malformed offset/size in manifest: head.inv_perm\n[fuzz] numeric offset_overflow: clean error: malformed offset/size in manifest: head.inv_perm\n[fuzz] numeric offset_negative: clean error: negative offset/size in manifest: head.inv_perm\n[fuzz] numeric nbytes_fractional: clean error: malformed offset/size in manifest: head.inv_perm\n[fuzz] numeric nbytes_1e999: clean error: JSON parse error: non-finite or invalid number\n[fuzz] numeric shape_fractional: clean error: bad shape of tensor head.inv_perm\n[fuzz] numeric shape_1e999: clean error: JSON parse error: non-finite or invalid number\n[fuzz] numeric shape_overflow: clean error: bad shape of tensor head.inv_perm\nFUZZ TESTS PASSED\n",
               "stderr_tail": ""
             }
           ],
@@ -1249,13 +1454,13 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 0.301,
+          "duration_s": 0.323,
           "commands": [
             {
               "command": "<C_PYTHON> tests/test_security.py",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 0.3,
+              "duration_s": 0.323,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
@@ -1279,17 +1484,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 3.262,
+          "duration_s": 9.254,
           "commands": [
             {
-              "command": "<C_PYTHON> tests/test_harness.py --json <WORKDIR>/artifacts/20270101T073110Z/C/test-report.json",
+              "command": "<C_PYTHON> tests/test_harness.py --json <WORKDIR>/artifacts/20270101T105103Z/C/test-report.json",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 3.26,
+              "duration_s": 9.252,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "\n== swarm test summary ==\nSUITE                  STATUS      TIME         CHECKS  DETAIL\n--------------------------------------------------------------\nunit_kernels           PASS       0.00s   2 ok, 0 fail  ok\nunit_frontend          PASS       0.49s   2 ok, 0 fail  ok\nunit_fuzz              PASS       0.05s   2 ok, 0 fail  ok\nadversarial_python     PASS       1.63s 276 ok, 0 fail  ok\nhttp_fake_server       PASS       0.75s 114 ok, 0 fail  ok\nportability            PASS       0.00s   8 ok, 0 fail  ok\ngpu_graph              SKIP       0.00s   0 ok, 0 fail  pass --gpu or --full to enable\nserver_full            SKIP       0.00s   0 ok, 0 fail  pass --server-full or --full to enable\nneedle                 SKIP       0.00s   0 ok, 0 fail  pass --needle or --full to enable\n\nTotals: 6 passed, 0 failed, 3 skipped in 2.92s\n\nJSON report: <WORKDIR>/artifacts/20270101T073110Z/C/test-report.json\n",
+              "stdout_tail": "\n== swarm test summary ==\nSUITE                  STATUS      TIME         CHECKS  DETAIL\n--------------------------------------------------------------\nunit_kernels           PASS       0.00s   2 ok, 0 fail  ok\nunit_frontend          PASS       2.97s   2 ok, 0 fail  ok\nunit_fuzz              PASS       0.45s   2 ok, 0 fail  ok\nadversarial_python     PASS       4.32s 307 ok, 0 fail  ok\nhttp_fake_server       PASS       1.14s 114 ok, 0 fail  ok\nportability            PASS       0.00s   8 ok, 0 fail  ok\ngpu_graph              SKIP       0.00s   0 ok, 0 fail  pass --gpu or --full to enable\nserver_full            SKIP       0.00s   0 ok, 0 fail  pass --server-full or --full to enable\nneedle                 SKIP       0.00s   0 ok, 0 fail  pass --needle or --full to enable\n\nTotals: 6 passed, 0 failed, 3 skipped in 8.89s\n\nJSON report: <WORKDIR>/artifacts/20270101T105103Z/C/test-report.json\n",
               "stderr_tail": ""
             }
           ],
@@ -1323,17 +1528,17 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 16.268,
+          "duration_s": 17.183,
           "commands": [
             {
               "command": "sh scripts/deep_test.sh",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 16.267,
+              "duration_s": 17.182,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
-              "stdout_tail": "PASS openai validation: 204 passed, 0 failed (0.29s)\nPASS http server hardening: 116 passed, 0 failed (5.58s)\nPASS prompt cache: 28 passed, 0 failed (0.06s)\nPASS weights loader: 37 passed, 0 failed (6.75s)\nPASS shader/source sanity: 6 passed, 0 failed (3.01s)\nTOTAL: 391 passed, 0 failed in 15.69s\n",
+              "stdout_tail": "PASS openai validation: 204 passed, 0 failed (0.25s)\nPASS http server hardening: 116 passed, 0 failed (5.57s)\nPASS prompt cache: 28 passed, 0 failed (0.06s)\nPASS weights loader: 37 passed, 0 failed (6.20s)\nPASS shader/source sanity: 6 passed, 0 failed (4.46s)\nTOTAL: 391 passed, 0 failed in 16.54s\n",
               "stderr_tail": ""
             }
           ],
@@ -1353,18 +1558,18 @@
           "stage": "offline",
           "status": "PASS",
           "reason": "",
-          "duration_s": 3.953,
+          "duration_s": 4.373,
           "commands": [
             {
               "command": "<C_PYTHON> tests/test_server.py",
               "cwd": "<WORKDIR>/clones/neutrino-linux",
               "exit_code": 0,
-              "duration_s": 3.953,
+              "duration_s": 4.372,
               "timed_out": false,
               "locked": false,
               "status": "PASS",
               "stdout_tail": "",
-              "stderr_tail": "atureTests.test_01_responses_nonstream) ... [neutrino] 127.0.0.1 POST /v1/responses -> 200 7.8ms req=b88eab33226e4dc6 stream=False queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\nok\ntest_02_chat_tool_call_stream (__main__.FeatureTests.test_02_chat_tool_call_stream) ... [neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 5.9ms req=65d7ae16957144b9 stream=True queue_wait_ms=0.0 prompt_tokens=84 completion_tokens=27 finish_reason=tool_calls\nok\ntest_03_chat_stop_holdback_stream (__main__.FeatureTests.test_03_chat_stop_holdback_stream) ... [neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 1.3ms req=03d1e6f14b764c7b stream=True queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\nok\ntest_04_generator_cancel (__main__.FeatureTests.test_04_generator_cancel) ... ok\ntest_01_version_and_help (__main__.FirstServerTests.test_01_version_and_help) ... ok\ntest_02_health_models_root (__main__.FirstServerTests.test_02_health_models_root) ... ok\ntest_03_metrics (__main__.FirstServerTests.test_03_metrics) ... ok\ntest_04_invalid_json (__main__.FirstServerTests.test_04_invalid_json) ... ok\ntest_05_chat_validation_fast (__main__.FirstServerTests.test_05_chat_validation_fast) ... ok\ntest_06_context_overflow_and_tools_validation (__main__.FirstServerTests.test_06_context_overflow_and_tools_validation) ... ok\ntest_07_completions_and_responses_validation (__main__.FirstServerTests.test_07_completions_and_responses_validation) ... ok\ntest_08_body_too_large (__main__.FirstServerTests.test_08_body_too_large) ... ok\ntest_09_options_cors (__main__.FirstServerTests.test_09_options_cors) ... ok\ntest_50_real_nonstream_generation (__main__.FirstServerTests.test_50_real_nonstream_generation) ... skipped 'NEUTRINO_SKIP_SLOW=1'\ntest_51_live_sse_streaming (__main__.FirstServerTests.test_51_live_sse_streaming) ... skipped 'NEUTRINO_SKIP_SLOW=1'\n\n----------------------------------------------------------------------\nRan 16 tests in 3.547s\n\nOK (skipped=2)\n"
+              "stderr_tail": "tureTests.test_01_responses_nonstream) ... [neutrino] 127.0.0.1 POST /v1/responses -> 200 15.1ms req=aa1a7d7eb6f74a7d stream=False queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\nok\ntest_02_chat_tool_call_stream (__main__.FeatureTests.test_02_chat_tool_call_stream) ... [neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 2.8ms req=a12220dbeab24ed0 stream=True queue_wait_ms=0.0 prompt_tokens=84 completion_tokens=27 finish_reason=tool_calls\nok\ntest_03_chat_stop_holdback_stream (__main__.FeatureTests.test_03_chat_stop_holdback_stream) ... [neutrino] 127.0.0.1 POST /v1/chat/completions -> 200 1.8ms req=077ff2cad7264b54 stream=True queue_wait_ms=0.0 prompt_tokens=35 completion_tokens=2 finish_reason=stop\nok\ntest_04_generator_cancel (__main__.FeatureTests.test_04_generator_cancel) ... ok\ntest_01_version_and_help (__main__.FirstServerTests.test_01_version_and_help) ... ok\ntest_02_health_models_root (__main__.FirstServerTests.test_02_health_models_root) ... ok\ntest_03_metrics (__main__.FirstServerTests.test_03_metrics) ... ok\ntest_04_invalid_json (__main__.FirstServerTests.test_04_invalid_json) ... ok\ntest_05_chat_validation_fast (__main__.FirstServerTests.test_05_chat_validation_fast) ... ok\ntest_06_context_overflow_and_tools_validation (__main__.FirstServerTests.test_06_context_overflow_and_tools_validation) ... ok\ntest_07_completions_and_responses_validation (__main__.FirstServerTests.test_07_completions_and_responses_validation) ... ok\ntest_08_body_too_large (__main__.FirstServerTests.test_08_body_too_large) ... ok\ntest_09_options_cors (__main__.FirstServerTests.test_09_options_cors) ... ok\ntest_50_real_nonstream_generation (__main__.FirstServerTests.test_50_real_nonstream_generation) ... skipped 'NEUTRINO_SKIP_SLOW=1'\ntest_51_live_sse_streaming (__main__.FirstServerTests.test_51_live_sse_streaming) ... skipped 'NEUTRINO_SKIP_SLOW=1'\n\n----------------------------------------------------------------------\nRan 16 tests in 3.936s\n\nOK (skipped=2)\n"
             }
           ],
           "checks": [
@@ -1551,6 +1756,11 @@
           "min": 1
         }
       },
+      "B.server_api": {
+        "passed": {
+          "eq": true
+        }
+      },
       "B.m4": {
         "loops1_persist_tok_s": {
           "min": 43.6
@@ -1676,6 +1886,18 @@
         }
       }
     },
+    "offline": {
+      "A": {
+        "test_src": 18,
+        "test_server": 18
+      },
+      "B": {
+        "test_src": 15,
+        "test_dory2_kv": 5,
+        "test_cli": 5,
+        "test_server": 24
+      }
+    },
     "A": {
       "longctx": {
         "ctx": 4096,
@@ -1686,7 +1908,10 @@
       }
     },
     "B": {
-      "server_e2e": {}
+      "server_e2e": {},
+      "server_api": {
+        "ctx": 4096
+      }
     },
     "C": {
       "bench_graph": {

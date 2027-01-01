@@ -78,6 +78,9 @@
       "coding_exec_ok": {"eq": true},
       "prefix_cache_hits": {"min": 1}
     },
+    "B.server_api": {
+      "passed": {"eq": true}
+    },
     "B.m4": {
       "loops1_persist_tok_s": {"min": 43.6},
       "loops4_persist_tok_s": {"min": 19.2},
@@ -131,6 +134,18 @@
       "passed": {"eq": true}
     }
   },
+  "offline": {
+    "A": {
+      "test_src": 18,
+      "test_server": 18
+    },
+    "B": {
+      "test_src": 15,
+      "test_dory2_kv": 5,
+      "test_cli": 5,
+      "test_server": 24
+    }
+  },
   "A": {
     "longctx": {
       "ctx": 4096,
@@ -141,7 +156,10 @@
     }
   },
   "B": {
-    "server_e2e": {}
+    "server_e2e": {},
+    "server_api": {
+      "ctx": 4096
+    }
   },
   "C": {
     "bench_graph": {

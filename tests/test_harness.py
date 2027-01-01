@@ -431,6 +431,41 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(report["repos"]["A"]["mode"], "no-clone")
             self.assertEqual(report["repos"]["A"]["summary"]["FAIL"], 0)
 
+    def test_clean_clone_defaults_to_public_origin_head_and_ref_override(self):
+        if not shutil.which("git"):
+            self.skipTest("git not installed")
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            root = base / "repos"
+            root.mkdir()
+            repo = self.make_fake_repo(root)
+            c1 = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            subprocess.run(["git", "update-ref", "refs/remotes/origin/main", c1], cwd=repo, check=True)
+            subprocess.run(["git", "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"],
+                           cwd=repo, check=True)
+            (repo / "util.py").write_text("def add(a, b):\n    return a + b + 1\n", encoding="utf-8")
+            subprocess.run(["git", "add", "util.py"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "ahead of public head"], cwd=repo, check=True)
+            c2 = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            self.assertNotEqual(c1, c2)
+
+            workdir = base / "work"
+            j1 = base / "r1.json"
+            rc = H.main(["check", "--root", str(root), "--workdir", str(workdir), "--repo", "A",
+                         "--json", str(j1), "--md", str(base / "r1.md"), "--timeout", "60"])
+            self.assertEqual(rc, 0)
+            r1 = json.loads(j1.read_text(encoding="utf-8"))
+            self.assertEqual(r1["repos"]["A"]["commit"], c1, "default should test public origin/HEAD")
+            self.assertEqual(r1["repos"]["A"]["branch"], "main")
+
+            j2 = base / "r2.json"
+            rc = H.main(["check", "--root", str(root), "--workdir", str(workdir), "--repo", "A",
+                         "--a-ref", "HEAD", "--json", str(j2), "--md", str(base / "r2.md"),
+                         "--timeout", "60"])
+            self.assertEqual(rc, 0)
+            r2 = json.loads(j2.read_text(encoding="utf-8"))
+            self.assertEqual(r2["repos"]["A"]["commit"], c2, "explicit --a-ref HEAD should override")
+
     def test_measure_helper_records_metrics(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
